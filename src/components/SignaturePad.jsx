@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Eraser, PenTool } from 'lucide-react';
 
-export default function SignaturePad({ signatureData, onChange }) {
+export default function SignaturePad({ signatureData, onChange, inkColor = '#e61e3c' }) {
   const canvasRef = useRef(null);
   const drawingRef = useRef(false);
   const lastPosRef = useRef({ x: 0, y: 0 });
@@ -14,14 +14,14 @@ export default function SignaturePad({ signatureData, onChange }) {
     ctx.lineCap = 'square';
     ctx.lineJoin = 'miter';
     ctx.lineWidth = 4;
-    ctx.strokeStyle = '#e61e3c';
+    ctx.strokeStyle = inkColor;
 
     if (signatureData) {
       const img = new Image();
       img.onload = () => ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
       img.src = signatureData;
     }
-  }, []);
+  }, [inkColor]);
 
   const getPoint = (e) => {
     const canvas = canvasRef.current;

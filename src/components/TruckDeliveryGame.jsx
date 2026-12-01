@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Heart, Play, RotateCcw, SkipForward, Truck } from 'lucide-react';
+import { playHeart, playHit, playJump } from '../utils/soundFx';
 
 export default function TruckDeliveryGame({ onDelivered }) {
   const [phase, setPhase] = useState('loaded'); // 'loaded' | 'playing' | 'won' | 'lost'
@@ -89,6 +90,7 @@ export default function TruckDeliveryGame({ onDelivered }) {
           truckVy = -12.4;
           onGround = false;
           jumpBufferRef.current = 0;
+          playJump();
           spawnBurst(96, GROUND_Y - 4, '#ffffff', 6);
         }
       }
@@ -147,6 +149,7 @@ export default function TruckDeliveryGame({ onDelivered }) {
           h.taken = true;
           localHearts += 1;
           setHeartsCollected(localHearts);
+          playHeart();
           spawnBurst(h.x + 8, h.y + 8, '#e61e3c', 10);
         }
       });
@@ -187,6 +190,7 @@ export default function TruckDeliveryGame({ onDelivered }) {
           invuln = 52;
           localLives -= 1;
           setLives(localLives);
+          playHit();
           spawnBurst(114, truckY + 30, '#4d0414', 10);
           if (localLives <= 0) {
             setPhase('lost');

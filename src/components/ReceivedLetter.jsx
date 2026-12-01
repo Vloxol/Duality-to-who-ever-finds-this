@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
-import { CheckCircle2, Lock, MailOpen, RotateCcw, Send } from 'lucide-react';
+import { CheckCircle2, Download, Lock, MailOpen, RotateCcw, Send } from 'lucide-react';
 import { STAMP_STYLES } from '../data/strangerLetters';
+import { playClick, playUnseal } from '../utils/soundFx';
 
-export default function ReceivedLetter({ letter, onWriteAnother }) {
+export default function ReceivedLetter({ letter, onReplySent, onWriteAnother }) {
   const [opened, setOpened] = useState(false);
   const [replyText, setReplyText] = useState('');
   const [replySent, setReplySent] = useState(false);
@@ -10,11 +11,90 @@ export default function ReceivedLetter({ letter, onWriteAnother }) {
 
   const stamp = STAMP_STYLES.find((s) => s.id === letter.stampId) || STAMP_STYLES[0];
 
+  const handleOpen = () => {
+    playUnseal();
+    setOpened(true);
+  };
+
   const handleSendReply = (e) => {
     e.preventDefault();
     if (replySent || replyText.trim().length < 5) return;
-    setSentReplyContent(replyText.trim());
+    const text = replyText.trim();
+    playClick();
+    setSentReplyContent(text);
     setReplySent(true);
+    if (onReplySent) onReplySent(letter.id, text);
+  };
+
+  const handleDownloadPostcard = () => {
+    playClick();
+    const canvas = document.createElement('canvas');
+    canvas.width = 900;
+    canvas.height = 560;
+    const ctx = canvas.getContext('2d');
+
+    // Love-Red Pixel Border & White Card
+    ctx.fillStyle = '#e61e3c';
+    ctx.fillRect(0, 0, 900, 560);
+    ctx.fillStyle = '#4d0414';
+    ctx.fillRect(16, 16, 868, 528);
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(24, 24, 852, 512);
+
+    // Header bar
+    ctx.fillStyle = '#ffe4ea';
+    ctx.fillRect(24, 24, 852, 64);
+    ctx.fillStyle = '#e61e3c';
+    ctx.font = 'bold 20px monospace';
+    ctx.fillText(`TO WHOEVER FINDS THIS  •  POSTMARKED ${letter.city.toUpperCase()}`, 48, 63);
+
+    // Salutation
+    ctx.fillStyle = '#8f0b22';
+    ctx.font = 'bold 22px monospace';
+    ctx.fillText(letter.salutation, 48, 128);
+
+    // Body text word-wrap
+    ctx.fillStyle = '#3a0410';
+    ctx.font = '20px monospace';
+    const words = letter.body.split(' ');
+    let line = '';
+    let y = 172;
+    for (let i = 0; i < words.length; i++) {
+      const test = line + words[i] + ' ';
+      if (ctx.measureText(test).width > 790) {
+        ctx.fillText(line, 48, y);
+        line = words[i] + ' ';
+        y += 30;
+      } else {
+        line = test;
+      }
+    }
+    ctx.fillText(line, 48, y);
+
+    // Sign-off
+    y += 46;
+    ctx.fillStyle = '#e61e3c';
+    ctx.font = 'bold 20px monospace';
+    ctx.fillText(`${letter.signOff} — ${letter.signatureName}`, 48, y);
+
+    // Optional Reply Box
+    if (sentReplyContent) {
+      ctx.fillStyle = '#fff0f3';
+      ctx.fillRect(48, y + 28, 804, 82);
+      ctx.strokeStyle = '#e61e3c';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(48, y + 28, 804, 82);
+      ctx.fillStyle = '#4d0414';
+      ctx.font = 'bold 16px monospace';
+      ctx.fillText('YOUR 1 REPLY:', 64, y + 54);
+      ctx.font = '18px monospace';
+      ctx.fillText(`"${sentReplyContent.slice(0, 72)}"`, 64, y + 84);
+    }
+
+    const link = document.createElement('a');
+    link.download = `to-whoever-finds-this-${letter.city.toLowerCase()}.png`;
+    link.href = canvas.toDataURL('image/png');
+    link.click();
   };
 
   return (
@@ -37,11 +117,11 @@ export default function ReceivedLetter({ letter, onWriteAnother }) {
 
       {!opened ? (
         <div
-          className="pixel-box-red"
-          onClick={() => setOpened(true)}
+          className="pixel-box-red pixel-bob"
+          onClick={handleOpen}
           role="button"
           tabIndex={0}
-          onKeyDown={(e) => e.key === 'Enter' && setOpened(true)}
+          onKeyDown={(e) => e.key === 'Enter' && handleOpen()}
           style={{
             maxWidth: '540px',
             margin: '0 auto',
@@ -101,19 +181,24 @@ export default function ReceivedLetter({ letter, onWriteAnother }) {
               {letter.body}
             </p>
 
-            <div style={{ textAlign: 'right' }}>
-              <div style={{ fontFamily: 'var(--font-pixel-ui)', fontSize: '0.85rem', color: 'var(--red-dark)' }}>
-                {letter.signOff}
-              </div>
-              <div
-                style={{
-                  fontFamily: 'var(--font-pixel-title)',
-                  fontSize: '1.15rem',
-                  color: 'var(--red-love)',
-                  marginTop: '0.4rem',
-                }}
-              >
-                — {letter.signatureName}
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '1rem' }}>
+              <button type="button" className="btn-pixel-white" style={{ padding: '0.55rem 1rem', fontSize: '0.62rem' }} onClick={handleDownloadPostcard}>
+                <Download size={14} /> DOWNLOAD POSTCARD PNG
+              </button>
+              <div style={{ textAlign: 'right' }}>
+                <div style={{ fontFamily: 'var(--font-pixel-ui)', fontSize: '0.85rem', color: 'var(--red-dark)' }}>
+                  {letter.signOff}
+                </div>
+                <div
+                  style={{
+                    fontFamily: 'var(--font-pixel-title)',
+                    fontSize: '1.15rem',
+                    color: 'var(--red-love)',
+                    marginTop: '0.4rem',
+                  }}
+                >
+                  — {letter.signatureName}
+                </div>
               </div>
             </div>
           </div>

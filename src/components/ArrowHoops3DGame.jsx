@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Heart, Play, RotateCcw, SkipForward } from 'lucide-react';
+import { playHit, playHoop } from '../utils/soundFx';
 
 export default function ArrowHoops3DGame({ onComplete }) {
   const [phase, setPhase] = useState('intro'); // 'intro' | 'launching' | 'playing' | 'won'
@@ -161,10 +162,12 @@ export default function ArrowHoops3DGame({ onComplete }) {
               h.hit = true;
               localHit += 1;
               setHoopsHit(localHit);
+              playHoop();
               flashColor = '#ffffff';
               flashTimer = 10;
               spawn3DBurst(screenX, screenY, '#ffd6de');
             } else {
+              playHit();
               flashColor = '#ff3355';
               flashTimer = 8;
             }

@@ -1,7 +1,16 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowDown, Heart, MailOpen, Sparkles, Truck, Send } from 'lucide-react';
 import { LETTER_PROMPTS, STAMP_STYLES } from '../data/strangerLetters';
+import { playClick } from '../utils/soundFx';
 import SignaturePad from './SignaturePad';
+
+const INK_COLORS = [
+  { id: 'love-red', label: 'Love Red', hex: '#e61e3c' },
+  { id: 'maroon', label: 'Deep Maroon', hex: '#6b0f1a' },
+  { id: 'midnight', label: 'Midnight', hex: '#1e1b4b' },
+];
+
+const PIXEL_STICKERS = ['♥ HEART', '✿ ROSE', '★ STAR', '🕊 DOVE', '✉ KISS'];
 
 export default function LandingAndEnvelope({
   salutation,
@@ -10,6 +19,10 @@ export default function LandingAndEnvelope({
   setBody,
   stampId,
   setStampId,
+  inkColor,
+  setInkColor,
+  stickers,
+  setStickers,
   signatureData,
   setSignatureData,
   onSendWithTruckGame,
@@ -421,6 +434,83 @@ export default function LandingAndEnvelope({
                 ))}
               </div>
 
+              {/* Ink Color & Pixel Stickers Bar */}
+              <div
+                style={{
+                  display: 'flex',
+                  flexWrap: 'wrap',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  gap: '0.75rem',
+                  marginBottom: '1rem',
+                }}
+              >
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', flexWrap: 'wrap' }}>
+                  <span style={{ fontFamily: 'var(--font-pixel-ui)', fontSize: '0.72rem', color: 'var(--red-dark)' }}>
+                    INK:
+                  </span>
+                  {INK_COLORS.map((ink) => {
+                    const active = inkColor === ink.hex;
+                    return (
+                      <button
+                        key={ink.id}
+                        type="button"
+                        onClick={() => {
+                          playClick();
+                          setInkColor(ink.hex);
+                        }}
+                        style={{
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '0.35rem',
+                          padding: '0.3rem 0.65rem',
+                          border: active ? '3px solid var(--pixel-border)' : '2px solid #ccc',
+                          background: active ? '#ffe4ea' : '#ffffff',
+                          fontFamily: 'var(--font-pixel-ui)',
+                          fontSize: '0.7rem',
+                          cursor: 'pointer',
+                        }}
+                      >
+                        <span style={{ width: '10px', height: '10px', background: ink.hex, display: 'inline-block' }} />
+                        {ink.label}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', flexWrap: 'wrap' }}>
+                  <span style={{ fontFamily: 'var(--font-pixel-ui)', fontSize: '0.72rem', color: 'var(--red-dark)' }}>
+                    STICKERS:
+                  </span>
+                  {PIXEL_STICKERS.map((st) => {
+                    const added = stickers.includes(st);
+                    return (
+                      <button
+                        key={st}
+                        type="button"
+                        onClick={() => {
+                          playClick();
+                          setStickers((prev) =>
+                            prev.includes(st) ? prev.filter((x) => x !== st) : [...prev, st]
+                          );
+                        }}
+                        style={{
+                          padding: '0.28rem 0.55rem',
+                          border: '2px solid var(--pixel-border)',
+                          background: added ? 'var(--red-love)' : '#fff9fa',
+                          color: added ? '#ffffff' : 'var(--ink)',
+                          fontFamily: 'var(--font-pixel-ui)',
+                          fontSize: '0.68rem',
+                          cursor: 'pointer',
+                        }}
+                      >
+                        {st}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
               {/* Salutation */}
               <input
                 type="text"
@@ -434,7 +524,7 @@ export default function LandingAndEnvelope({
                   padding: '0.65rem 1rem',
                   fontFamily: 'var(--font-pixel-title)',
                   fontSize: '0.85rem',
-                  color: 'var(--red-love)',
+                  color: inkColor,
                   outline: 'none',
                   marginBottom: '1rem',
                 }}
@@ -443,10 +533,32 @@ export default function LandingAndEnvelope({
               {/* Main Pixel Letter Body */}
               <textarea
                 className="pixel-letter-textarea"
+                style={{ color: inkColor }}
                 value={body}
                 onChange={(e) => setBody(e.target.value)}
                 placeholder="Write your message to a random stranger here..."
               />
+
+              {stickers.length > 0 && (
+                <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginTop: '0.75rem' }}>
+                  {stickers.map((st) => (
+                    <span
+                      key={st}
+                      className="pixel-pulse"
+                      style={{
+                        background: '#ffe4ea',
+                        border: '3px solid var(--pixel-border)',
+                        padding: '0.25rem 0.6rem',
+                        fontFamily: 'var(--font-pixel-title)',
+                        fontSize: '0.58rem',
+                        color: 'var(--red-love)',
+                      }}
+                    >
+                      {st}
+                    </span>
+                  ))}
+                </div>
+              )}
 
               <div
                 style={{
@@ -468,7 +580,11 @@ export default function LandingAndEnvelope({
 
               {/* Mouse Signature + Live Stamp Preview */}
               <div style={{ position: 'relative' }}>
-                <SignaturePad signatureData={signatureData} onChange={setSignatureData} />
+                <SignaturePad
+                  signatureData={signatureData}
+                  onChange={setSignatureData}
+                  inkColor={inkColor}
+                />
                 {signatureData && (
                   <div
                     className="pixel-pulse"
