@@ -384,30 +384,64 @@ export default function ArrowHoops3DGame({ onComplete }) {
             paddingLeft: '2.5rem',
           }}
         >
-          {/* Pixel Cupid Silhouette with Bow */}
+          {/* Detailed 32x32 Pixel-Art Cupid with Wings, Halo, Curls & Curved Bow */}
           <svg
-            width="135"
-            height="135"
-            viewBox="0 0 24 24"
+            width="165"
+            height="165"
+            viewBox="0 0 32 32"
             shapeRendering="crispEdges"
             style={{ flexShrink: 0, zIndex: 2 }}
           >
-            {/* Wings */}
-            <rect x="2" y="8" width="4" height="5" fill="#ffffff" />
-            <rect x="1" y="6" width="3" height="3" fill="#ffd6de" />
-            {/* Halo */}
-            <rect x="8" y="2" width="5" height="1" fill="#ffdd57" />
-            {/* Head */}
-            <rect x="8" y="4" width="5" height="5" fill="#ffd6de" />
-            <rect x="11" y="6" width="1" height="1" fill="#4d0414" />
-            {/* Body */}
-            <rect x="7" y="9" width="6" height="7" fill="#ffffff" />
-            {/* Bow */}
-            <rect x="16" y="4" width="2" height="2" fill="#ffdd57" />
-            <rect x="18" y="6" width="2" height="8" fill="#ffdd57" />
-            <rect x="16" y="14" width="2" height="2" fill="#ffdd57" />
-            {/* Bowstring */}
-            <rect x="15" y="6" width="1" height="8" fill="#ffffff" />
+            {/* Golden Halo */}
+            <rect x="11" y="2" width="8" height="1" fill="#FFDD57" />
+            <rect x="10" y="3" width="10" height="1" fill="#F59E0B" />
+
+            {/* Feathered Angel Wings (Layered White & Blush Pink) */}
+            <rect x="2" y="9" width="5" height="2" fill="#FFFFFF" />
+            <rect x="1" y="11" width="7" height="3" fill="#FFFFFF" />
+            <rect x="2" y="14" width="6" height="3" fill="#FFD6DE" />
+            <rect x="4" y="17" width="4" height="2" fill="#FFFFFF" />
+            <rect x="3" y="12" width="3" height="1" fill="#FFD6DE" />
+
+            {/* Golden Quiver on Back */}
+            <rect x="8" y="12" width="2" height="6" fill="#D97706" />
+            <rect x="7" y="10" width="2" height="2" fill="#FF3355" />
+
+            {/* Golden Curly Hair */}
+            <rect x="11" y="5" width="8" height="3" fill="#FBBF24" />
+            <rect x="10" y="6" width="2" height="4" fill="#F59E0B" />
+            <rect x="18" y="6" width="2" height="2" fill="#FBBF24" />
+
+            {/* Cute Face & Rosy Cheek */}
+            <rect x="12" y="7" width="7" height="5" fill="#FFE0D6" />
+            <rect x="16" y="8" width="2" height="2" fill="#4D0414" />
+            <rect x="16" y="8" width="1" height="1" fill="#FFFFFF" />
+            <rect x="14" y="10" width="2" height="1" fill="#FF7A95" />
+
+            {/* White Toga Body & Red Heart Sash */}
+            <rect x="11" y="12" width="8" height="9" fill="#FFFFFF" />
+            <rect x="12" y="13" width="6" height="2" fill="#FFE4EA" />
+            <rect x="13" y="15" width="3" height="3" fill="#E61E3C" />
+            <rect x="14" y="16" width="1" height="1" fill="#FFFFFF" />
+
+            {/* Legs & Little Feet */}
+            <rect x="12" y="21" width="2" height="4" fill="#FFE0D6" />
+            <rect x="16" y="21" width="2" height="4" fill="#FFE0D6" />
+            <rect x="12" y="25" width="3" height="1" fill="#FFFFFF" />
+            <rect x="16" y="25" width="3" height="1" fill="#FFFFFF" />
+
+            {/* Extended Arm holding Bow */}
+            <rect x="18" y="13" width="5" height="2" fill="#FFE0D6" />
+
+            {/* Curved Golden Bow */}
+            <rect x="21" y="7" width="2" height="2" fill="#FFDD57" />
+            <rect x="23" y="9" width="2" height="3" fill="#F59E0B" />
+            <rect x="24" y="12" width="2" height="5" fill="#FFDD57" />
+            <rect x="23" y="17" width="2" height="3" fill="#F59E0B" />
+            <rect x="21" y="20" width="2" height="2" fill="#FFDD57" />
+
+            {/* Pulled Bowstring */}
+            <rect x="20" y="9" width="1" height="11" fill="#FFFFFF" />
           </svg>
 
           {/* Arrow + Attached Love Letter shooting out */}
