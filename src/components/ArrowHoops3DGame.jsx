@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Heart, Play, RotateCcw, SkipForward } from 'lucide-react';
 
 export default function ArrowHoops3DGame({ onComplete }) {
-  const [phase, setPhase] = useState('intro'); // 'intro' | 'playing' | 'won'
+  const [phase, setPhase] = useState('intro'); // 'intro' | 'launching' | 'playing' | 'won'
   const [hoopsHit, setHoopsHit] = useState(0);
   const [hoopsPassed, setHoopsPassed] = useState(0);
   const canvasRef = useRef(null);
@@ -10,6 +10,16 @@ export default function ArrowHoops3DGame({ onComplete }) {
   const keysRef = useRef({ up: false, down: false, left: false, right: false });
 
   const TOTAL_HOOPS = 8;
+
+  const startWithCupidLaunch = () => {
+    setHoopsHit(0);
+    setHoopsPassed(0);
+    targetPosRef.current = { x: 0, y: 0 };
+    setPhase('launching');
+    setTimeout(() => {
+      setPhase('playing');
+    }, 1450);
+  };
 
   useEffect(() => {
     const onKeyDown = (e) => {
@@ -233,6 +243,17 @@ export default function ArrowHoops3DGame({ onComplete }) {
       ctx.lineTo(tipX, tipY);
       ctx.stroke();
 
+      // Tiny Pixel Love Letter attached to the 3D arrow shaft
+      const midX = tipX * 0.45;
+      const midY = tipY * 0.45 + 6;
+      ctx.fillStyle = '#ffffff';
+      ctx.strokeStyle = '#4d0414';
+      ctx.lineWidth = 2;
+      ctx.fillRect(midX - 10, midY - 7, 20, 14);
+      ctx.strokeRect(midX - 10, midY - 7, 20, 14);
+      ctx.fillStyle = '#e61e3c';
+      ctx.fillRect(midX - 3, midY - 2, 6, 5);
+
       // Glowing Arrowhead at the front
       ctx.fillStyle = '#ffdd57';
       ctx.strokeStyle = '#4d0414';
@@ -319,6 +340,7 @@ export default function ArrowHoops3DGame({ onComplete }) {
         }}
       >
         {phase === 'intro' && 'GUIDE THE 3D ARROW THROUGH THE HOOPS!'}
+        {phase === 'launching' && 'CUPID SHOOTS THE LETTER ARROW!'}
         {phase === 'playing' && `FLY THROUGH THE 3D HEART HOOPS!`}
         {phase === 'won' && 'ARROW LANDED! YOUR LETTER IS HERE!'}
       </h2>
@@ -333,26 +355,76 @@ export default function ArrowHoops3DGame({ onComplete }) {
               marginBottom: '1.5rem',
             }}
           >
-            A stranger’s letter is flying toward you on Cupid’s 3D arrow! Move your{' '}
+            Cupid is about to launch a stranger’s letter on a 3D arrow! Move your{' '}
             <strong>Mouse / Finger</strong> (or <strong>WASD / Arrow keys</strong>) to steer the
             arrow through the 3D hoops.
           </p>
 
           <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
-            <button
-              className="btn-pixel"
-              onClick={() => {
-                setHoopsHit(0);
-                setHoopsPassed(0);
-                targetPosRef.current = { x: 0, y: 0 };
-                setPhase('playing');
-              }}
-            >
+            <button className="btn-pixel" onClick={startWithCupidLaunch}>
               <Play size={16} /> START 3D ARROW GAME
             </button>
             <button className="btn-pixel-white" onClick={onComplete}>
               <SkipForward size={16} /> SKIP TO LETTER
             </button>
+          </div>
+        </div>
+      )}
+
+      {phase === 'launching' && (
+        <div
+          className="pixel-box-red"
+          style={{
+            position: 'relative',
+            height: '320px',
+            overflow: 'hidden',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'flex-start',
+            paddingLeft: '2.5rem',
+          }}
+        >
+          {/* Pixel Cupid Silhouette with Bow */}
+          <svg
+            width="135"
+            height="135"
+            viewBox="0 0 24 24"
+            shapeRendering="crispEdges"
+            style={{ flexShrink: 0, zIndex: 2 }}
+          >
+            {/* Wings */}
+            <rect x="2" y="8" width="4" height="5" fill="#ffffff" />
+            <rect x="1" y="6" width="3" height="3" fill="#ffd6de" />
+            {/* Halo */}
+            <rect x="8" y="2" width="5" height="1" fill="#ffdd57" />
+            {/* Head */}
+            <rect x="8" y="4" width="5" height="5" fill="#ffd6de" />
+            <rect x="11" y="6" width="1" height="1" fill="#4d0414" />
+            {/* Body */}
+            <rect x="7" y="9" width="6" height="7" fill="#ffffff" />
+            {/* Bow */}
+            <rect x="16" y="4" width="2" height="2" fill="#ffdd57" />
+            <rect x="18" y="6" width="2" height="8" fill="#ffdd57" />
+            <rect x="16" y="14" width="2" height="2" fill="#ffdd57" />
+            {/* Bowstring */}
+            <rect x="15" y="6" width="1" height="8" fill="#ffffff" />
+          </svg>
+
+          {/* Arrow + Attached Love Letter shooting out */}
+          <div className="cupid-shot-arrow" style={{ marginLeft: '-18px', zIndex: 3 }}>
+            <svg width="130" height="64" viewBox="0 0 32 16" shapeRendering="crispEdges">
+              {/* Feathers */}
+              <rect x="0" y="5" width="4" height="2" fill="#ffffff" />
+              <rect x="0" y="9" width="4" height="2" fill="#ffffff" />
+              {/* Shaft */}
+              <rect x="3" y="7" width="22" height="2" fill="#ffdd57" />
+              {/* Arrowhead */}
+              <rect x="25" y="5" width="3" height="6" fill="#ffffff" />
+              <rect x="28" y="6" width="3" height="4" fill="#ffdd57" />
+              {/* Attached Pixel Love Letter */}
+              <rect x="10" y="9" width="10" height="7" fill="#ffffff" stroke="#4d0414" strokeWidth="1" />
+              <rect x="14" y="11" width="2" height="2" fill="#e61e3c" />
+            </svg>
           </div>
         </div>
       )}

@@ -409,6 +409,25 @@ body {
   animation: sparklePop 1.2s steps(6) infinite;
 }
 
+@keyframes cupidShootArrow {
+  0% {
+    transform: translate(0px, 0px) scale(1);
+    opacity: 1;
+  }
+  25% {
+    transform: translate(-14px, 0px) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(540px, -40px) scale(0.65);
+    opacity: 0;
+  }
+}
+
+.cupid-shot-arrow {
+  animation: cupidShootArrow 1.35s cubic-bezier(0.32, 0.05, 0.72, 0.95) forwards;
+}
+
 .pixel-letter-textarea {
   width: 100%;
   min-height: 280px;
